@@ -37,6 +37,7 @@ make prepublish   # full pre-publication check (history included)
 8. **End** every session by updating `STATUS.md`: what changed, what's untested, next steps, and **which model/tool you are** (e.g. "agent: Claude Opus 5.5 via Claude Code").
 9. Commits: short imperative subject line. AI-assisted commits include a `Co-Authored-By` trailer.
 10. **Documentation review** before the repo goes public, before each release, and after a large feature: work through [DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md). Check every claim against the code or a test record, and list the open points for the human instead of deciding them.
+11. **Fix it where it lives.** If the fault is in a device or its firmware, aim the fix there before working around it on the host (driver, kernel, scripts). When you propose a host-side route, say so and why the device-side route isn't taken. See [APPROACH.md](https://github.com/Ext745/.github/blob/main/APPROACH.md).
 
 ## Personal data and secrets
 This repo may be private now, but assume it will be public. **Git history goes public with it.**
