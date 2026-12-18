@@ -17,6 +17,7 @@ Shared policy files (AI policy, approach, contributing, security, support, issue
 
 ## Releases
 Before each release, do the documentation review ([DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md)).
+
 Tag a release when the project reaches a new maturity level. List the soak runs that back it in `CHANGELOG.md` and attach their `output.log` files to the GitHub release.
 
 ## Going public (private → public)

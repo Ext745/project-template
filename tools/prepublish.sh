@@ -61,17 +61,34 @@ if [[ -n "$dated" ]]; then note "README has dates; give durations and counts ins
 # Relative links in tracked Markdown files that point to nothing.
 broken=$(git ls-files -z -- '*.md' | python3 -c '
 import os, re, sys
-link = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+from urllib.parse import unquote
+# [text](target) or [text](<target with spaces>), with an optional "title".
+link = re.compile(r"\]\(\s*(<[^>\n]*>|[^)\s]+)(?:\s+(?:\"[^\"]*\"|\x27[^\x27]*\x27))?\s*\)")
+fence = re.compile(r" {0,3}(`{3,}|~{3,})")
 for f in sys.stdin.read().split("\0"):
     if not f or not os.path.isfile(f):
         continue
-    text = re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), open(f, encoding="utf-8", errors="replace").read(), flags=re.S)
-    for n, line in enumerate(text.splitlines(), 1):
+    opener = None
+    for n, line in enumerate(open(f, encoding="utf-8", errors="replace").read().splitlines(), 1):
+        m = fence.match(line)
+        if opener:  # inside a fenced block: only a matching fence closes it
+            if m and m.group(1)[0] == opener[0] and len(m.group(1)) >= len(opener) and not line[m.end():].strip():
+                opener = None
+            continue
+        if m:
+            opener = m.group(1)
+            continue
+        line = re.sub(r"(`+).+?\1", "", line)  # inline code spans
         for t in link.findall(line):
+            t = t[1:-1] if t.startswith("<") else t
             if re.match(r"[a-z][a-z0-9+.-]*:", t, re.I) or t.startswith("#"):
                 continue
-            path = t.split("#", 1)[0]
-            if path and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), path))):
+            path = unquote(t.split("#", 1)[0].split("?", 1)[0])
+            if not path:
+                continue
+            # A leading / is the repo root on GitHub (the script runs from the root).
+            full = path.lstrip("/") if path.startswith("/") else os.path.join(os.path.dirname(f), path)
+            if not os.path.exists(os.path.normpath(full)):
                 print(f"{f}:{n}: {t}")
 ')
 if [[ -n "$broken" ]]; then note "relative links to missing files:"; echo "$broken" | sed 's/^/       /'; else good "relative links resolve"; fi

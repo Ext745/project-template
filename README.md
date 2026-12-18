@@ -8,6 +8,10 @@
 
 <Two or three sentences: the problem, and what this project does about it.>
 
+## Supported targets
+
+<One table, one column or row per board, device or platform. A repo with several parts is one project with one README. Delete if there is only one target.>
+
 ## What it fixes
 
 <Each item: what a user of the original sees (the symptom), then what changed. Say what it is compared with. Delete if not applicable.>
@@ -65,6 +69,14 @@ This project is **AI-led, human-directed, and tested on real hardware**. Everyth
 
 Before going public and before each release the docs get the [documentation review](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md): this README says what the code does; how it was made is in the files above and in `docs/`.
 
+## Roadmap
+
+<The next few items, short. Full list: docs/roadmap.md if there is one. Mark what is a commitment and what is an idea.>
+
 ## License
 
 [MIT](LICENSE), to the extent copyright applies; see the AI policy. Provided as-is with no warranty. Use at your own risk.
+
+## Credits
+
+<Upstream projects, datasheets, tools and people this builds on.>
