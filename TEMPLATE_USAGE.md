@@ -16,10 +16,13 @@ Shared policy files (AI policy, approach, contributing, security, support, issue
 9. Start the agent with: *"Read AGENTS.md, GOAL.md and docs/origin.md, then get started."*
 
 ## Releases
+Before each release, do the documentation review ([DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md)).
+
 Tag a release when the project reaches a new maturity level. List the soak runs that back it in `CHANGELOG.md` and attach their `output.log` files to the GitHub release.
 
 ## Going public (private → public)
 History goes public with the repo. Anything ever committed is exposed, even if it was deleted later.
+0. Documentation review ([DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md)): the README says what the code does, fixes and offers; how it was made is in separate docs; every claim is checked; links into private repos are resolved.
 1. `make prepublish`: checks secrets and personal data in **full history**, forbidden strings from `.prepublish-deny`, large files, LICENSE and README.
 2. If history is dirty: rewrite it with `git filter-repo`, or publish a fresh single-commit history. **Rotate any secret that was ever committed.**
    A history finding that is a false positive (a version number read as an IP, hex data read as an IMEI) can't take `scrub:allow` after the fact. Read the line, then list it in `.prepublish-allow` as `<kind> <fingerprint>`, with the fingerprint `make prepublish` prints. Commit that file: it holds only hashes. Only that exact line is allowed, and any new finding still fails.
@@ -48,4 +51,5 @@ Read-only: it mirror-clones into `~/.cache/repo-audit/` and writes `audit-<date>
 - [ ] Record the 2–5 most important past decisions in `docs/decisions/`
 - [ ] Move abandoned code and experiments into `lab/` with short `NOTES.md` files
 - [ ] If it's a fork: state the upstream, what you changed, keep the upstream LICENSE and attribution, and note that upstream isn't responsible for your changes
+- [ ] Documentation review ([DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md))
 - [ ] `make setup`, then `make prepublish` before it's (or while it is) public
