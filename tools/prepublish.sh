@@ -54,6 +54,28 @@ big=$(git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %
       | awk '$1=="blob" && $2>5242880 {printf "%.1f MB  %s\n", $2/1048576, $3}')
 if [[ -n "$big" ]]; then note "large blobs (attach to releases instead?):"; echo "$big" | sed 's/^/       /'; else good "none"; fi
 
+step "Documentation (DOCS_REVIEW.md: warnings only)"
+# Dates as status in the README. Record IDs such as validation/soak-2025-03-01 are fine.
+dated=$(grep -nE '(^|[^-_/.[:alnum:]])20[0-9]{2}-[01][0-9]-[0-3][0-9]' README.md 2>/dev/null)
+if [[ -n "$dated" ]]; then note "README has dates; give durations and counts instead (dates go in docs/journey.md, CHANGELOG.md):"; echo "$dated" | sed 's/^/       /'; else good "no dates in README"; fi
+# Relative links in tracked Markdown files that point to nothing.
+broken=$(git ls-files -z -- '*.md' | python3 -c '
+import os, re, sys
+link = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+for f in sys.stdin.read().split("\0"):
+    if not f or not os.path.isfile(f):
+        continue
+    text = re.sub(r"```.*?```", lambda m: "\n" * m.group(0).count("\n"), open(f, encoding="utf-8", errors="replace").read(), flags=re.S)
+    for n, line in enumerate(text.splitlines(), 1):
+        for t in link.findall(line):
+            if re.match(r"[a-z][a-z0-9+.-]*:", t, re.I) or t.startswith("#"):
+                continue
+            path = t.split("#", 1)[0]
+            if path and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(f), path))):
+                print(f"{f}:{n}: {t}")
+')
+if [[ -n "$broken" ]]; then note "relative links to missing files:"; echo "$broken" | sed 's/^/       /'; else good "relative links resolve"; fi
+
 step "Repo hygiene"
 [[ -f LICENSE ]] && good "LICENSE present" || bad "no LICENSE"
 grep -q '<Project Name>' README.md 2>/dev/null && bad "README still has template placeholders" || good "README filled in"

@@ -8,6 +8,18 @@
 
 <Two or three sentences: the problem, and what this project does about it.>
 
+## What it fixes
+
+<Each item: what a user of the original sees (the symptom), then what changed. Say what it is compared with. Delete if not applicable.>
+
+## Features
+
+<What it adds.>
+
+## Reusable parts
+
+<Code others can use on its own (drivers, libraries, tools, simulators), with its licence. Delete if none.>
+
 ## Status
 
 Current state, what works, and what is untested: [STATUS.md](STATUS.md)
@@ -17,6 +29,10 @@ Current state, what works, and what is untested: [STATUS.md](STATUS.md)
 ```bash
 # <clone / build / run: minimum steps to see it working>
 ```
+
+## Tests
+
+<Summary by duration and count (hours, cycles, runs, failures), no dates. Full record: [TESTING.md](TESTING.md)>
 
 ## Hardware
 
@@ -46,6 +62,8 @@ This project is **AI-led, human-directed, and tested on real hardware**. Everyth
 | `lab/` | Raw exploration and abandoned attempts, **unverified** |
 | `tests/` | Automated tests and soak-test evidence |
 | `tools/` | Soak logger, personal-data scrubber, pre-publication check |
+
+Before going public and before each release the docs get the [documentation review](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md): this README says what the code does; how it was made is in the files above and in `docs/`.
 
 ## License
 

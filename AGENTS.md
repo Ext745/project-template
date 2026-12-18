@@ -13,6 +13,7 @@ Read this before doing anything. `CLAUDE.md` is a symlink to this file.
 | `docs/decisions/` | Decision records. Don't reverse one without raising it first. |
 | [APPROACH.md](https://github.com/Ext745/.github/blob/main/APPROACH.md) | How these projects are run (central) |
 | [AI_POLICY.md](https://github.com/Ext745/.github/blob/main/AI_POLICY.md) | AI usage policy (central) |
+| [DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md) | Documentation review checklist (central) |
 
 ## Commands
 ```bash
@@ -35,6 +36,7 @@ make prepublish   # full pre-publication check (history included)
 7. Note any new dependency and the reason for it in STATUS.md or a decision record.
 8. **End** every session by updating `STATUS.md`: what changed, what's untested, next steps, and **which model/tool you are** (e.g. "agent: Claude Opus 5.5 via Claude Code").
 9. Commits: short imperative subject line. AI-assisted commits include a `Co-Authored-By` trailer.
+10. **Documentation review** before the repo goes public, before each release, and after a large feature: work through [DOCS_REVIEW.md](https://github.com/Ext745/.github/blob/main/DOCS_REVIEW.md). Check every claim against the code or a test record, and list the open points for the human instead of deciding them.
 
 ## Personal data and secrets
 This repo may be private now, but assume it will be public. **Git history goes public with it.**
